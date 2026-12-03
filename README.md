@@ -1,0 +1,2 @@
+# Aplikasi_Pengelolaan_Resep_Masakan
+Tugas pemrograman perangkat bergerak berbasis Flutter menggunakan arsitektur MVVM
