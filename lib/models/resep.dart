@@ -1,8 +1,7 @@
-import 'dart:convert';
 import 'detail_resep.dart';
 
 class Resep {
-  final int? id;
+  final int? id;      // id bernilai null selama resep belum disimpan
   final String judul;
   final String deskripsi;
   final DetailResep detail;
@@ -24,7 +23,7 @@ class Resep {
     DateTime? createdAt,
   }) {
     return Resep(
-      id: id,
+      id: id ?? this.id,
       judul: judul ?? this.judul,
       deskripsi: deskripsi ?? this.deskripsi,
       detail: detail ?? this.detail,
@@ -33,16 +32,14 @@ class Resep {
   }
 
   // mengubah Map menjadi objek Resep
-  factory Resep.fromMap(Map<String, dynamic> json) {
+  // detail dibaca sebagai Map bersarang
+  factory Resep.fromMap(Map<String, dynamic> map) {
     return Resep(
-      id: json['id'] as int?,
-      judul: json['judul'] as String,
-      deskripsi: json['deskripsi'] as String,
-      detail: DetailResep.fromMap(
-        jsonDecode(json['detail'] as String)
-        as Map<String, dynamic>,
-      ),
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      id: map['id'] as int?,
+      judul: map['judul'] as String,
+      deskripsi: map['deskripsi'] as String,
+      detail: DetailResep.fromMap(map['detail'] as Map<String, dynamic>),
+      createdAt: DateTime.parse(map['createdAt'] as String),
     );
   }
 
@@ -51,8 +48,23 @@ class Resep {
       'id': id,
       'judul': judul,
       'deskripsi': deskripsi,
-      'detail': jsonEncode(detail.toMap()),
+      'detail': detail.toMap(),
       'createdAt': createdAt.toIso8601String(),
     };
   }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Resep &&
+            id == other.id &&
+            judul == other.judul &&
+            deskripsi == other.deskripsi &&
+            detail == other.detail &&
+            createdAt == other.createdAt;
+  }
+
+  @override
+  int get hashCode => Object.hash(id, judul, deskripsi, detail, createdAt);
+
 }

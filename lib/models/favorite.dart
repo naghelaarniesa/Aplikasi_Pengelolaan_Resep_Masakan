@@ -20,4 +20,15 @@ class Favorite {
       'idResep': idResep,
     };
   }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        other is Favorite &&
+            idFavorite == other.idFavorite &&
+            idResep == other.idResep;
+  }
+
+  @override
+  int get hashCode => Object.hash(idFavorite, idResep);
 }
