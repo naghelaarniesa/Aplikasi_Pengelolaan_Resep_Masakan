@@ -5,7 +5,6 @@ class Resep {
   final List<String> alat;
   final List<String> bahan;
   final List<String> langkah;
-  final String kategori;
   final bool isFavorite;
 
   const Resep({
@@ -15,7 +14,6 @@ class Resep {
     required this.alat,
     required this.bahan,
     required this.langkah,
-    required this.kategori,
     this.isFavorite = false,
   });
 
@@ -25,7 +23,6 @@ class Resep {
     List<String>? alat,
     List<String>? bahan,
     List<String>? langkah,
-    String? kategori,
     bool? isFavorite,
   }) {
     return Resep(
@@ -35,7 +32,6 @@ class Resep {
       alat: alat ?? this.alat,
       bahan: bahan ?? this.bahan,
       langkah: langkah ?? this.langkah,
-      kategori: kategori ?? this.kategori,
       isFavorite: isFavorite ?? this.isFavorite,
     );
   }

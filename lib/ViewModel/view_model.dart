@@ -5,8 +5,8 @@ import 'repositori_resep.dart';
 import 'resep.dart';
 import 'state.dart';
 
-class ViewModelDaftarTugas extends ChangeNotifier {
-  ViewModelDaftarTugas(this.repositori);
+class ViewModelDaftarResep extends ChangeNotifier {
+  ViewModelDaftarResep(this.repositori);
 
   final RepositoriResep repositori;
 
@@ -53,7 +53,6 @@ class ViewModelDaftarTugas extends ChangeNotifier {
   Future<bool> tambah({
     required String judul,
     required String deskripsi,
-    required String kategori,
     required List<String> alat,
     required List<String> bahan,
     required List<String> langkah,
@@ -62,7 +61,6 @@ class ViewModelDaftarTugas extends ChangeNotifier {
       await repositori.tambah(
         judul: judul,
         deskripsi: deskripsi,
-        kategori: kategori,
         alat: alat,
         bahan: bahan,
         langkah: langkah,
@@ -79,9 +77,9 @@ class ViewModelDaftarTugas extends ChangeNotifier {
     }
   }
 
-  Future<bool> ubahStatus(Resep tugas) async {
+  Future<bool> nambahFavorite(Resep resep) async {
     try {
-      await repositori.ubahStatus(tugas);
+      await repositori.nambahFavorite(resep);
       await muat();
       return true;
     } on Kegagalan catch (k) {
