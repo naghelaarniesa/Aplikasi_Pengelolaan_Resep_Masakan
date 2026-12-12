@@ -21,7 +21,3 @@ final class SumberDataGagal extends Kegagalan {
   const SumberDataGagal([String? keterangan])
     : super(keterangan ?? 'Sumber tidak bisa diakses.');
 }
-
-// final class JudulKosong extends Kegagalan {
-//   const JudulKosong() : super('Judul resep tidak boleh kosong.');
-// }

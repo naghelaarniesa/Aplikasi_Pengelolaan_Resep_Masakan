@@ -28,13 +28,13 @@ class ViewModelDaftarResep extends ChangeNotifier {
   }
 
   void _ubah(StateDaftarResep baru) {
-    // Operasi async dapat selesai setelah pemilik membuang ViewModel.
     if (_dibuang) return;
     _state = baru;
     jumlahPemberitahuan++;
     notifyListeners();
   }
 
+  // Memuat data resep
   Future<void> muat() async {
     _ubah(const StateDaftarResep(status: StatusMuat.memuat));
     try {
@@ -53,6 +53,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
     }
   }
 
+  // Menambahkan resep baru
   Future<bool> tambah({
     required String judul,
     required String deskripsi,
@@ -76,6 +77,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
     }
   }
 
+  // Menambahkan resep ke daftar favorite
   Future<bool> tambahFavorite({required int id}) async {
     try {
       await favorite.tambah(id);
@@ -91,6 +93,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
     }
   }
 
+  // Menghapus resep
   Future<bool> hapus(int id) async {
     try {
       await repositori.hapus(id);
