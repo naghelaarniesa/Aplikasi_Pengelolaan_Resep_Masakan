@@ -1,4 +1,4 @@
-import 'resep.dart';
+import '../models/resep.dart';
 
 enum StatusMuat { awal, memuat, siap, gagal }
 
