@@ -1,15 +1,17 @@
-import 'package:aplikasi_pengelolaan_resep_masakan/models/detail_resep.dart';
 import 'package:flutter/foundation.dart';
 
 import 'kegagalan.dart';
 import '../data/repositories/resep_repository.dart';
+import '../data/repositories/favorite_repository.dart';
 import '../models/resep.dart';
+import '../models/detail_resep.dart';
 import 'state_daftar_resep.dart';
 
 class ViewModelDaftarResep extends ChangeNotifier {
-  ViewModelDaftarResep(this.repositori);
+  ViewModelDaftarResep(this.repositori, this.favorite);
 
   final ResepRepository repositori;
+  final FavoriteRepository favorite;
 
   StateDaftarResep _state = const StateDaftarResep();
 
@@ -74,22 +76,20 @@ class ViewModelDaftarResep extends ChangeNotifier {
     }
   }
 
-  // Future<bool> nambahFavorite(Resep resep) async {
-  //   try {
-  //     await repositori.nambahFavorite(resep);
-  //     await muat();
-  //     return true;
-  //   } on Kegagalan catch (k) {
-  //     _ubah(_state.salinDengan(pesanGagal: k.pesan));
-  //     return false;
-  //   } catch (e) {
-  //     debugPrint('Kegagalan tak terduga saat mengubah status: $e');
-  //     _ubah(
-  //       _state.salinDengan(pesanGagal: 'Status tugas gagal diubah. Coba lagi.'),
-  //     );
-  //     return false;
-  //   }
-  // }
+  Future<bool> tambahFavorite({required int id}) async {
+    try {
+      await favorite.tambah(id);
+      await muat();
+      return true;
+    } on Kegagalan catch (k) {
+      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+      return false;
+    } catch (e) {
+      debugPrint('Kegagalan tak terduga saat menambah: $e');
+      _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal disimpan. Coba lagi.'));
+      return false;
+    }
+  }
 
   Future<bool> hapus(int id) async {
     try {
