@@ -10,7 +10,8 @@ class SqliteDatabase {
   static const String _namaDatabase = 'buku_rasa.db';
   static const int _versiDatabase = 1;
 
-  Future<Database>? _database;
+  // yang disimpan adalah futurenya, bukan databasenya
+  Future<Database>? _bukaDatabase;
 
   Future<Database> get database => _bukaDatabase ??= _buka();
   
