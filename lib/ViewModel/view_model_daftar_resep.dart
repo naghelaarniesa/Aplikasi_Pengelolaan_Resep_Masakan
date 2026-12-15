@@ -2,16 +2,15 @@ import 'package:flutter/foundation.dart';
 
 import 'kegagalan.dart';
 import '../data/repositories/resep_repository_lokal.dart';
-import '../data/repositories/favorite_repository.dart';
+import '../data/repositories/favorite_repository_lokal.dart';
 import '../models/resep.dart';
-import '../models/detail_resep.dart';
 import 'state_daftar_resep.dart';
 
 class ViewModelDaftarResep extends ChangeNotifier {
   ViewModelDaftarResep(this.repositori, this.favorite);
 
   final ResepRepositoryLokal repositori;
-  final FavoriteRepository favorite;
+  final FavoriteRepositoryLokal favorite;
 
   StateDaftarResep _state = const StateDaftarResep();
 
@@ -57,7 +56,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
   Future<bool> tambah({
     required String judul,
     required String deskripsi,
-    required DetailResep detail,
+    required String detail,
     required String gambar,
   }) async {
     try {
