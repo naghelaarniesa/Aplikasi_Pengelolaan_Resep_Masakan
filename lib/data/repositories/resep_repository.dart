@@ -12,6 +12,7 @@ abstract interface class ResepRepository {
     required String judul,
     required String deskripsi,
     required DetailResep detail,
+    String? gambar,
   });
 
   // mengganti resep yang memiliki id yang sama dengan resep yang diberikan

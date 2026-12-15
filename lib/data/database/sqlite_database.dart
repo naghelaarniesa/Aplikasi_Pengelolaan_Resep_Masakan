@@ -8,7 +8,7 @@ class SqliteDatabase {
   static final SqliteDatabase instance = SqliteDatabase._internal();
 
   static const String _namaDatabase = 'buku_rasa.db';
-  static const int _versiDatabase = 1;
+  static const int _versiDatabase = 2;
 
   // yang disimpan adalah futurenya, bukan databasenya
   Future<Database>? _bukaDatabase;
@@ -37,7 +37,8 @@ class SqliteDatabase {
             alat TEXT NOT NULL,
             bahan TEXT NOT NULL,
             langkah TEXT NOT NULL,
-            createdAt TEXT NOT NULL
+            createdAt TEXT NOT NULL,
+            gambar TEXT
           )
         ''');
 
@@ -50,6 +51,14 @@ class SqliteDatabase {
               ON DELETE CASCADE
           )
         ''');
+      },
+
+      onUpgrade: (db, versiLama, versiBaru) async {
+        if (versiLama < 2) {
+          await db.execute(
+            'ALTER TABLE resep ADD COLUMN gambar TEXT',
+          );
+        }
       },
     );
   }
