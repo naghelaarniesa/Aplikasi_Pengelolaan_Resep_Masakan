@@ -23,6 +23,7 @@ class Resep {
     String? deskripsi,
     DetailResep? detail,
     DateTime? createdAt,
+    String? gambar,
   }) {
     return Resep(
       id: id ?? this.id,
@@ -30,6 +31,7 @@ class Resep {
       deskripsi: deskripsi ?? this.deskripsi,
       detail: detail ?? this.detail,
       createdAt: createdAt ?? this.createdAt,
+      gambar: gambar ?? this.gambar,
     );
   }
 

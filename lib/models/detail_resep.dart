@@ -40,9 +40,9 @@ class DetailResep {
 
   static List<String> _daftarString(Map<String, dynamic> map, String kunci) {
     final nilai = map[kunci];
-    if (nilai is! List) {
+    if (nilai is! List || !nilai.every((item) => item is String)) {
       throw FormatException(
-        'Kunci "$kunci" pada detail resep harus berupa list, '
+        'Kunci "$kunci" pada detail resep harus berupa list <String>, '
         'tetapi ditemukan: $nilai',
       );
     }
