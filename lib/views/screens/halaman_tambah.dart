@@ -1,3 +1,4 @@
+import 'package:aplikasi_pengelolaan_resep_masakan/views/widgets/tombol_tambah_resep.dart';
 import 'package:flutter/material.dart';
 
 class HalamanTambah extends StatefulWidget {
@@ -31,98 +32,103 @@ class _HalamanTambahState extends State<HalamanTambah> {
         child: SingleChildScrollView(
           padding: const EdgeInsets.only(bottom: 24),
           child: Column(
-          children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: IconButton(
-                onPressed: () {
-                  Navigator.pop(context);
-                },
-                icon: const Icon(
-                  Icons.arrow_back,
-                  size: 32,
-                  color: Color.fromARGB(255, 60, 40, 33),
-                ),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Align(
+            children: [
+              Align(
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  'JUDUL RESEP',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(
+                    Icons.arrow_back,
+                    size: 32,
                     color: Color.fromARGB(255, 60, 40, 33),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: TextField(
-                controller: _judulController,
-                maxLength: 100,
-                decoration: const InputDecoration(border: OutlineInputBorder()),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'DESKRIPSI RESEP',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Color.fromARGB(255, 60, 40, 33),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'JUDUL RESEP',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Color.fromARGB(255, 60, 40, 33),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: TextField(
-                controller: _DeskripsiController,
-                minLines: 3,
-                maxLines: 5,
-                maxLength: 500,
-                decoration: const InputDecoration(border: OutlineInputBorder()),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 20),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  'FOTO MASAKAN',
-                  style: TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                    color: Color.fromARGB(255, 60, 40, 33),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: TextField(
+                  controller: _judulController,
+                  maxLength: 100,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
                   ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Container(
-                height: 120,
-                width: double.infinity,
-                decoration: BoxDecoration(
-                  border: Border.all(color: Colors.grey),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-                child: Center(
-                  child: ElevatedButton(onPressed: () {},
-                   child: const Text('Upload File'),
+              const SizedBox(height: 16),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'DESKRIPSI RESEP',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Color.fromARGB(255, 60, 40, 33),
+                    ),
                   ),
                 ),
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: TextField(
+                  controller: _DeskripsiController,
+                  minLines: 3,
+                  maxLines: 5,
+                  maxLength: 500,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'FOTO MASAKAN',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      color: Color.fromARGB(255, 60, 40, 33),
+                    ),
+                  ),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: Container(
+                  height: 120,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    border: Border.all(color: Colors.grey),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Center(
+                    child: ElevatedButton(
+                      onPressed: () {},
+                      child: const Text('Upload File'),
+                    ),
+                  ),
+                ),
+              ),
               const SizedBox(height: 16),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
@@ -138,7 +144,7 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-               Padding(
+              Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
                   controller: _AlatController,
@@ -204,7 +210,12 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-              const SizedBox(height: 200),
+              const SizedBox(height: 28),
+              TombolTambahResep(
+                teks: 'SIMPAN RESEP',
+                onPressed: () {
+                },
+              ),
             ],
           ),
         ),
@@ -212,5 +223,3 @@ class _HalamanTambahState extends State<HalamanTambah> {
     );
   }
 }
-
-        
