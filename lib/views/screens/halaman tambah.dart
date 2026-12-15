@@ -84,6 +84,38 @@ class _HalamanTambahState extends State<HalamanTambah> {
                 decoration: const InputDecoration(border: OutlineInputBorder()),
               ),
             ),
+            const SizedBox(height: 16),
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'FOTO MASAKAN',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Color.fromARGB(255, 60, 40, 33),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                height: 120,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  border: Border.all(color: Colors.grey),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Center(
+                  child: ElevatedButton(onPressed: () {},
+                   child: const Text('Upload File'),
+                  ),
+                ),
+              ),
+            ),
+            // const SizedBox(height: 600),
           ],
         ),
       ),
