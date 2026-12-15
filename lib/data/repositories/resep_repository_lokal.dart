@@ -27,12 +27,14 @@ class ResepRepositoryLokal implements ResepRepository {
     required String judul,
     required String deskripsi,
     required DetailResep detail,
+    String? gambar,
   }) async {
     final resep = Resep(
       judul: judul,
       deskripsi: deskripsi,
       detail: detail,
       createdAt: _sekarang(),
+      gambar: gambar,
     );
 
     final id = await _sumber.insert(resep.toMap());

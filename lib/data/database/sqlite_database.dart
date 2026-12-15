@@ -8,7 +8,7 @@ class SqliteDatabase {
   static final SqliteDatabase instance = SqliteDatabase._internal();
 
   static const String _namaDatabase = 'buku_rasa.db';
-  static const int _versiDatabase = 1;
+  static const int _versiDatabase = 2;
 
   // yang disimpan adalah futurenya, bukan databasenya
   Future<Database>? _bukaDatabase;
