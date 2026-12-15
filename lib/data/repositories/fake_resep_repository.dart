@@ -1,5 +1,4 @@
 import '../../models/resep.dart';
-import '../../models/detail_resep.dart';
 import 'resep_repository.dart';
 import 'resep_exceptions.dart';
 
@@ -44,7 +43,7 @@ class FakeResepRepository implements ResepRepository {
   Future<Resep> tambah({
     required String judul,
     required String deskripsi,
-    required DetailResep detail,
+    required String detail,
     String? gambar,
   }) async {
     _periksaGagal();
@@ -96,32 +95,30 @@ class FakeResepRepository implements ResepRepository {
           id: 1,
           judul: 'Nasi Goreng',
           deskripsi: 'Nasi goreng sederhana untuk sarapan.',
-          detail: const DetailResep(
-            alat: ['Wajan', 'Spatula', 'Piring'],
-            bahan: ['Nasi putih', 'Telur', 'Bawang merah', 'Kecap'],
-            langkah: [
-              '1. Haluskan bawang merah.',
-              '2. Tumis bumbu hingga harum.',
-              '3. Masukkan telur dan nasi.',
+          detail: 'ALAT\n'
+              'Wajan\nSpatula\nPiring\n\n'
+              'BAHAN\n'
+              'Nasi putih\nTelur\nBawang merah\nKecap\n\n'
+              'LANGKAH\n'
+              '1. Haluskan bawang merah.\n'
+              '2. Tumis bumbu hingga harum.\n'
+              '3. Masukkan telur dan nasi.\n'
               '4. Tambahkan kecap lalu aduk rata.',
-            ],
-          ),
           createdAt: DateTime(2026, 12, 1),
         ),
         Resep(
           id: 2,
           judul: 'Mie Goreng',
           deskripsi: 'Mie goreng rumahan yang praktis.',
-          detail: const DetailResep(
-            alat: ['Wajan', 'Spatula', 'Piring'],
-            bahan: ['Mie telur', 'Telur', 'Sawi', 'Kecap'],
-            langkah: [
-              '1. Rebus mie hingga matang.',
-              '2. Tumis bumbu.',
-              '3. Masukkan telur dan sawi.',
+          detail: 'ALAT\n'
+              'Wajan\nSpatula\nPiring\n\n'
+              'BAHAN\n'
+              'Mie telur\nTelur\nSawi\nKecap\n\n'
+              'LANGKAH\n'
+              '1. Rebus mie hingga matang.\n'
+              '2. Tumis bumbu.\n'
+              '3. Masukkan telur dan sawi.\n'
               '4. Masukkan mie dan kecap, lalu aduk rata.',
-            ],
-          ),
           createdAt: DateTime(2026, 12, 2),
         ),
       ];

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import '../database/sqlite_database.dart';
 import 'resep_data_source.dart';
 
@@ -19,7 +17,7 @@ class SqliteResepDataSource implements ResepDataSource {
 
     final hasil = await db.query(_namaTabel);
 
-    return hasil.map(_ubahKeBarisResep).toList();
+    return hasil;
   }
 
   // mengambil satu resep berdasarkan ID
@@ -36,7 +34,7 @@ class SqliteResepDataSource implements ResepDataSource {
 
     if (hasil.isEmpty) return null;
 
-    return _ubahKeBarisResep(hasil.first);
+    return hasil.first;
   }
 
   // menambahkan resep baru
@@ -90,39 +88,12 @@ class SqliteResepDataSource implements ResepDataSource {
   }
 
   // mengubah BarisResep menjadi format penyimpanan SQLite
+  // (id tidak ikut disimpan karena diisi otomatis oleh SQLite)
   Map<String, Object?> _ubahKeDataDatabase(BarisResep map) {
-    final detail = Map<String, Object?>.from(
-      map['detail'] as Map,
-    );
-
     return {
       'judul': map['judul'],
       'deskripsi': map['deskripsi'],
-      'alat': jsonEncode(detail['alat']),
-      'bahan': jsonEncode(detail['bahan']),
-      'langkah': jsonEncode(detail['langkah']),
-      'createdAt': map['createdAt'],
-      'gambar': map['gambar'],
-    };
-  }
-
-  // mengubah data SQLite menjadi BarisResep
-  BarisResep _ubahKeBarisResep(Map<String, Object?> map) {
-    return {
-      'id': map['id'],
-      'judul': map['judul'],
-      'deskripsi': map['deskripsi'],
-      'detail': {
-        'alat': List<String>.from(
-          jsonDecode(map['alat'] as String),
-        ),
-        'bahan': List<String>.from(
-          jsonDecode(map['bahan'] as String),
-        ),
-        'langkah': List<String>.from(
-          jsonDecode(map['langkah'] as String),
-        ),
-      },
+      'detail': map['detail'],
       'createdAt': map['createdAt'],
       'gambar': map['gambar'],
     };

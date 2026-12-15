@@ -1,10 +1,10 @@
-import 'detail_resep.dart';
-
 class Resep {
-  final int? id;      // id bernilai null selama resep belum disimpan
+  final int? id; // id bernilai null selama resep belum disimpan
   final String judul;
   final String deskripsi;
-  final DetailResep detail;
+
+  // isi detail resep (bagian alat, bahan, dan langkah hanya tampilan di halaman detail)
+  final String detail;
   final DateTime createdAt;
   final String? gambar; // opsional, bisa null jika belum ada gambar
 
@@ -17,13 +17,16 @@ class Resep {
     required this.createdAt,
   });
 
+  // hapusGambar = true untuk mengosongkan gambar (gambar menjadi null),
+  // karena gambar: null saja berarti "tidak diubah"
   Resep copyWith({
     int? id,
     String? judul,
     String? deskripsi,
-    DetailResep? detail,
+    String? detail,
     DateTime? createdAt,
     String? gambar,
+    bool hapusGambar = false,
   }) {
     return Resep(
       id: id ?? this.id,
@@ -31,18 +34,17 @@ class Resep {
       deskripsi: deskripsi ?? this.deskripsi,
       detail: detail ?? this.detail,
       createdAt: createdAt ?? this.createdAt,
-      gambar: gambar ?? this.gambar,
+      gambar: hapusGambar ? null : (gambar ?? this.gambar),
     );
   }
 
   // mengubah Map menjadi objek Resep
-  // detail dibaca sebagai Map bersarang
   factory Resep.fromMap(Map<String, dynamic> map) {
     return Resep(
       id: map['id'] as int?,
       judul: map['judul'] as String,
       deskripsi: map['deskripsi'] as String,
-      detail: DetailResep.fromMap(map['detail'] as Map<String, dynamic>),
+      detail: map['detail'] as String,
       createdAt: DateTime.parse(map['createdAt'] as String),
       gambar: map['gambar'] as String?,
     );
@@ -53,7 +55,7 @@ class Resep {
       'id': id,
       'judul': judul,
       'deskripsi': deskripsi,
-      'detail': detail.toMap(),
+      'detail': detail,
       'createdAt': createdAt.toIso8601String(),
       'gambar': gambar,
     };
@@ -72,6 +74,6 @@ class Resep {
   }
 
   @override
-  int get hashCode => Object.hash(id, judul, deskripsi, detail, createdAt, gambar);
-
+  int get hashCode =>
+      Object.hash(id, judul, deskripsi, detail, createdAt, gambar);
 }

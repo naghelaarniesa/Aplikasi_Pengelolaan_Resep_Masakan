@@ -2,10 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:aplikasi_pengelolaan_resep_masakan/data/repositories/fake_resep_repository.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/data/repositories/resep_exceptions.dart';
-import 'package:aplikasi_pengelolaan_resep_masakan/models/detail_resep.dart';
 
 void main() {
-  const detail = DetailResep(alat: ['Wajan'], bahan: ['Nasi'], langkah: ['1. Tumis']);
+  const detail = 'ALAT\nWajan\n\nBAHAN\nNasi\n\nLANGKAH\n1. Tumis';
 
   test('tambah di FakeResepRepository menyimpan gambar', () async {
     final repo = FakeResepRepository(kosong: true);
