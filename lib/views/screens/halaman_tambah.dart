@@ -1,8 +1,12 @@
 import 'package:aplikasi_pengelolaan_resep_masakan/views/widgets/tombol_tambah_resep.dart';
 import 'package:flutter/material.dart';
 
+import '../../ViewModel/view_model_daftar_resep.dart';
+
 class HalamanTambah extends StatefulWidget {
-  const HalamanTambah({super.key});
+  const HalamanTambah({super.key, this.viewModel});
+
+  final ViewModelDaftarResep? viewModel;
 
   @override
   State<HalamanTambah> createState() => _HalamanTambahState();
@@ -14,6 +18,57 @@ class _HalamanTambahState extends State<HalamanTambah> {
   final TextEditingController _AlatController = TextEditingController();
   final TextEditingController _BahanController = TextEditingController();
   final TextEditingController _LangkahController = TextEditingController();
+
+  
+List<String> _pecahPerBaris(String teks) {
+    return teks
+        .split('\n')
+        .map((baris) => baris.trim())
+        .where((baris) => baris.isNotEmpty)
+        .toList();
+  }
+
+  Future<void> _simpanResep() async {
+    if (_sedangMenyimpan) return;
+
+    final judul = _judulController.text.trim();
+    final deskripsi = _DeskripsiController.text.trim();
+    final alat = _pecahPerBaris(_AlatController.text);
+    final bahan = _pecahPerBaris(_BahanController.text);
+    final langkah = _pecahPerBaris(_LangkahController.text);
+
+    final vm = widget.viewModel;
+    if (vm == null) {
+      Navigator.pop(context);
+      return;
+    }
+
+    setState(() => _sedangMenyimpan = true);
+    final berhasil = await vm.tambah(
+      judul: judul,
+      deskripsi: deskripsi,
+      alat: alat,
+      bahan: bahan,
+      langkah: langkah,
+    );
+    if (!mounted) return;
+    setState(() => _sedangMenyimpan = false);
+
+    if (berhasil) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Resep berhasil ditambahkan.')),
+      );
+      Navigator.pop(context, true);
+    } else {
+      final pesan = vm.state.pesanGagal ?? 'Gagal menyimpan resep.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(pesan)),
+      );
+    }
+  }
+
+
+  bool _sedangMenyimpan = false;
 
   @override
   void dispose() {
@@ -211,11 +266,7 @@ class _HalamanTambahState extends State<HalamanTambah> {
                 ),
               ),
               const SizedBox(height: 28),
-              TombolTambahResep(
-                teks: 'SIMPAN RESEP',
-                onPressed: () {
-                },
-              ),
+              TombolTambahResep(teks: 'SIMPAN RESEP', onPressed: _simpanResep),
             ],
           ),
         ),
