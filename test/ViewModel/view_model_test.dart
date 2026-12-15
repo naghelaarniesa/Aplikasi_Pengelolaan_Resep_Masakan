@@ -10,22 +10,30 @@ import 'package:aplikasi_pengelolaan_resep_masakan/data/repositories/favorite_re
 import 'package:test/test.dart';
 
 void main() {
-  group('test class ViewMode', () {
-    test('memuat', () {
+  late FakeResepRepository repositori;
+  late FakeFavoriteRepository favorite;
+  late ViewModelDaftarResep viewModel;
+
+  setUp(() {
+    repositori = FakeResepRepository();
+    favorite = FakeFavoriteRepository();
+
+    viewModel = ViewModelDaftarResep(repositori, favorite);
+  });
+
+  tearDown(() {
+    viewModel.dispose();
+  });
+
+  group('Muat()', () {
+    test('memuat resep', () async {
       // Arrage
 
-      FakeResepRepository fakereseprepo = FakeResepRepository();
-      FakeFavoriteRepository fakefavrepo = FakeFavoriteRepository();
-
-      ViewModelDaftarResep viewmodel = ViewModelDaftarResep(
-        fakereseprepo,
-        fakefavrepo,
-      );
-
       // Act
-      final memuat = viewmodel.muat();
+      await viewModel.muat();
       // Assert
-      expect(memuat, isA<FakeResepRepository>);
+      expect(viewModel.state.daftar, isA<Resep>);
+      expect(viewModel.state.pesanGagal, isNull);
     });
   });
 }
