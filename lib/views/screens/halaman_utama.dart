@@ -1,3 +1,4 @@
+import 'package:aplikasi_pengelolaan_resep_masakan/views/screens/halaman_favorit.dart';
 import 'package:flutter/material.dart';
 
 import '../widgets/judul_aplikasi.dart';
@@ -20,16 +21,26 @@ class HomeScreen extends StatelessWidget {
                 SizedBox(height: 10),
                 JudulAplikasi(),
                 SizedBox(height: 16),
-                Expanded(
-                  child: Center(child: Text('Daftar resep di sini')),
-                ),
+                Expanded(child: Center(child: Text('Daftar resep di sini'))),
               ],
             ),
             Positioned(
               left: 0,
               right: 0,
               bottom: 20,
-              child: FloatingNavBar(currentIndex: 0, onTap: (index) => debugPrint('tap $index')),
+              child: FloatingNavBar(
+                currentIndex: 0,
+                onTap: (index) {
+                  if (index == 2) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HalamanFavorit(),
+                      ),
+                    );
+                  }
+                },
+              ),
             ),
           ],
         ),
