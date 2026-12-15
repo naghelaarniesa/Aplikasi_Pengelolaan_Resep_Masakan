@@ -10,11 +10,17 @@ class HalamanTambah extends StatefulWidget {
 class _HalamanTambahState extends State<HalamanTambah> {
   final TextEditingController _judulController = TextEditingController();
   final TextEditingController _DeskripsiController = TextEditingController();
+  final TextEditingController _AlatController = TextEditingController();
+  final TextEditingController _BahanController = TextEditingController();
+  final TextEditingController _LangkahController = TextEditingController();
 
   @override
   void dispose() {
     _judulController.dispose();
     _DeskripsiController.dispose();
+    _AlatController.dispose();
+    _BahanController.dispose();
+    _LangkahController.dispose();
     super.dispose();
   }
 
@@ -132,9 +138,10 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
+               Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
+                  controller: _AlatController,
                   minLines: 3,
                   maxLines: 5,
                   decoration: InputDecoration(
@@ -158,9 +165,10 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
+                  controller: _BahanController,
                   minLines: 3,
                   maxLines: 5,
                   decoration: InputDecoration(
@@ -184,9 +192,10 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-              const Padding(
+              Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
+                  controller: _LangkahController,
                   minLines: 4,
                   maxLines: 8,
                   decoration: InputDecoration(
