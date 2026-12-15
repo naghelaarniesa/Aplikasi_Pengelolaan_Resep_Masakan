@@ -8,6 +8,16 @@ class HalamanTambah extends StatefulWidget {
 }
 
 class _HalamanTambahState extends State<HalamanTambah> {
+  final TextEditingController _judulController = TextEditingController();
+  final TextEditingController _DeskripsiController = TextEditingController();
+
+  @override
+  void dispose() {
+    _judulController.dispose();
+    _DeskripsiController.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,10 +51,37 @@ class _HalamanTambahState extends State<HalamanTambah> {
                 ),
               ),
             ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
+              child: TextField(
+                controller: _judulController,
+                maxLength: 100,
+                decoration: const InputDecoration(border: OutlineInputBorder()),
+              ),
+            ),
+            const SizedBox(height: 16),
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 20),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'DESKRIPSI RESEP',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.bold,
+                    color: Color.fromARGB(255, 60, 40, 33),
+                  ),
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20),
               child: TextField(
-                decoration: InputDecoration(border: OutlineInputBorder()),
+                controller: _DeskripsiController,
+                minLines: 3,
+                maxLines: 5,
+                maxLength: 500,
+                decoration: const InputDecoration(border: OutlineInputBorder()),
               ),
             ),
           ],
