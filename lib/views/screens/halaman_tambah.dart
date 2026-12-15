@@ -1,83 +1,132 @@
-import 'package:aplikasi_pengelolaan_resep_masakan/views/widgets/tombol_tambah_resep.dart';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../ViewModel/view_model_daftar_resep.dart';
+import '../widgets/tombol_tambah_resep.dart';
 
 class HalamanTambah extends StatefulWidget {
-  const HalamanTambah({super.key, this.viewModel});
+  const HalamanTambah({super.key, required this.viewModel});
 
-  final ViewModelDaftarResep? viewModel;
+  final ViewModelDaftarResep viewModel;
 
   @override
   State<HalamanTambah> createState() => _HalamanTambahState();
 }
 
 class _HalamanTambahState extends State<HalamanTambah> {
+  static const Color _warnaTeks = Color.fromARGB(255, 60, 40, 33);
+
   final TextEditingController _judulController = TextEditingController();
-  final TextEditingController _DeskripsiController = TextEditingController();
-  final TextEditingController _AlatController = TextEditingController();
-  final TextEditingController _BahanController = TextEditingController();
-  final TextEditingController _LangkahController = TextEditingController();
+  final TextEditingController _deskripsiController = TextEditingController();
+  final TextEditingController _detailController = TextEditingController();
+  final ImagePicker _picker = ImagePicker();
 
-  
-List<String> _pecahPerBaris(String teks) {
-    return teks
-        .split('\n')
-        .map((baris) => baris.trim())
-        .where((baris) => baris.isNotEmpty)
-        .toList();
-  }
-
-  Future<void> _simpanResep() async {
-    if (_sedangMenyimpan) return;
-
-    final judul = _judulController.text.trim();
-    final deskripsi = _DeskripsiController.text.trim();
-    final alat = _pecahPerBaris(_AlatController.text);
-    final bahan = _pecahPerBaris(_BahanController.text);
-    final langkah = _pecahPerBaris(_LangkahController.text);
-
-    final vm = widget.viewModel;
-    if (vm == null) {
-      Navigator.pop(context);
-      return;
-    }
-
-    setState(() => _sedangMenyimpan = true);
-    final berhasil = await vm.tambah(
-      judul: judul,
-      deskripsi: deskripsi,
-      alat: alat,
-      bahan: bahan,
-      langkah: langkah,
-    );
-    if (!mounted) return;
-    setState(() => _sedangMenyimpan = false);
-
-    if (berhasil) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Resep berhasil ditambahkan.')),
-      );
-      Navigator.pop(context, true);
-    } else {
-      final pesan = vm.state.pesanGagal ?? 'Gagal menyimpan resep.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(pesan)),
-      );
-    }
-  }
-
-
-  bool _sedangMenyimpan = false;
+  String? _pathGambar;
+  bool _menyimpan = false;
+  String? _errorJudul;
+  String? _errorDetail;
 
   @override
   void dispose() {
     _judulController.dispose();
-    _DeskripsiController.dispose();
-    _AlatController.dispose();
-    _BahanController.dispose();
-    _LangkahController.dispose();
+    _deskripsiController.dispose();
+    _detailController.dispose();
     super.dispose();
+  }
+
+  // memilih foto dari galeri; jika dibatalkan, tidak ada yang berubah
+  Future<void> _pilihGambar() async {
+    final file = await _picker.pickImage(
+      source: ImageSource.gallery,
+      imageQuality: 80,
+    );
+    if (file == null) return;
+    setState(() => _pathGambar = file.path);
+  }
+
+  // judul dan detail wajib; deskripsi dan foto opsional
+  bool _validasi() {
+    setState(() {
+      _errorJudul = _judulController.text.trim().isEmpty
+          ? 'Judul tidak boleh kosong'
+          : null;
+      _errorDetail = _detailController.text.trim().isEmpty
+          ? 'Detail resep tidak boleh kosong'
+          : null;
+    });
+    return _errorJudul == null && _errorDetail == null;
+  }
+
+  Future<void> _simpan() async {
+    if (_menyimpan || !_validasi()) return;
+
+    setState(() => _menyimpan = true);
+
+    final berhasil = await widget.viewModel.tambah(
+      judul: _judulController.text.trim(),
+      deskripsi: _deskripsiController.text.trim(),
+      detail: _detailController.text.trim(),
+      gambar: _pathGambar ?? '', // ViewModel masih meminta String (bukan null)
+    );
+
+    if (!mounted) return;
+    setState(() => _menyimpan = false);
+
+    if (berhasil) {
+      Navigator.pop(context);
+    } else {
+      final pesan =
+          widget.viewModel.state.pesanGagal ?? 'Gagal menyimpan resep.';
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(pesan)),
+      );
+      widget.viewModel.bersihkanPesanGagal();
+    }
+  }
+
+  Widget _label(String teks) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(
+          teks,
+          style: const TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.bold,
+            color: _warnaTeks,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _kotakFoto() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: GestureDetector(
+        onTap: _pathGambar == null ? null : _pilihGambar,
+        child: Container(
+          height: 120,
+          width: double.infinity,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            border: Border.all(color: Colors.grey),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: _pathGambar == null
+              ? Center(
+                  child: ElevatedButton(
+                    onPressed: _pilihGambar,
+                    child: const Text('Upload File'),
+                  ),
+                )
+              : Image.file(File(_pathGambar!), fit: BoxFit.cover),
+        ),
+      ),
+    );
   }
 
   @override
@@ -91,59 +140,31 @@ List<String> _pecahPerBaris(String teks) {
               Align(
                 alignment: Alignment.centerLeft,
                 child: IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: const Icon(
-                    Icons.arrow_back,
-                    size: 32,
-                    color: Color.fromARGB(255, 60, 40, 33),
-                  ),
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(Icons.arrow_back, size: 32, color: _warnaTeks),
                 ),
               ),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'JUDUL RESEP',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-              ),
+              _label('JUDUL RESEP'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
                   controller: _judulController,
                   maxLength: 100,
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
+                  onChanged: (_) {
+                    if (_errorJudul != null) setState(() => _errorJudul = null);
+                  },
+                  decoration: InputDecoration(
+                    border: const OutlineInputBorder(),
+                    errorText: _errorJudul,
                   ),
                 ),
               ),
               const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'DESKRIPSI RESEP',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-              ),
+              _label('DESKRIPSI RESEP (opsional)'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
-                  controller: _DeskripsiController,
+                  controller: _deskripsiController,
                   minLines: 3,
                   maxLines: 5,
                   maxLength: 500,
@@ -153,120 +174,35 @@ List<String> _pecahPerBaris(String teks) {
                 ),
               ),
               const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'FOTO MASAKAN',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: Container(
-                  height: 120,
-                  width: double.infinity,
-                  decoration: BoxDecoration(
-                    border: Border.all(color: Colors.grey),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Center(
-                    child: ElevatedButton(
-                      onPressed: () {},
-                      child: const Text('Upload File'),
-                    ),
-                  ),
-                ),
-              ),
+              _label('FOTO MASAKAN (opsional)'),
+              _kotakFoto(),
               const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'ALAT',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-              ),
+              _label('DETAIL RESEP & CARA MEMASAK'),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextField(
-                  controller: _AlatController,
-                  minLines: 3,
-                  maxLines: 5,
+                  controller: _detailController,
+                  minLines: 8,
+                  maxLines: 16,
+                  onChanged: (_) {
+                    if (_errorDetail != null) {
+                      setState(() => _errorDetail = null);
+                    }
+                  },
                   decoration: InputDecoration(
-                    hintText: 'Tulis satu ALAT per baris',
-                    border: OutlineInputBorder(),
+                    hintText:
+                        'Tulis alat, bahan, dan langkah memasak di sini',
+                    border: const OutlineInputBorder(),
+                    errorText: _errorDetail,
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'BAHAN',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
+              const SizedBox(height: 24),
+              TombolTambahResep(
+                teks: 'SIMPAN RESEP',
+                sedangMemuat: _menyimpan,
+                onPressed: _simpan,
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: TextField(
-                  controller: _BahanController,
-                  minLines: 3,
-                  maxLines: 5,
-                  decoration: InputDecoration(
-                    hintText: 'Tulis satu bahan per baris',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 16),
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: Text(
-                    'LANGKAH MEMASAK',
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.bold,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-              ),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 20),
-                child: TextField(
-                  controller: _LangkahController,
-                  minLines: 4,
-                  maxLines: 8,
-                  decoration: InputDecoration(
-                    hintText: 'Tulis satu langkah per baris',
-                    border: OutlineInputBorder(),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 28),
-              TombolTambahResep(teks: 'SIMPAN RESEP', onPressed: _simpanResep),
             ],
           ),
         ),
