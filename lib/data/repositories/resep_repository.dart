@@ -1,5 +1,4 @@
 import '../../models/resep.dart';
-import '../../models/detail_resep.dart';
 
 abstract interface class ResepRepository {
   // mengembalikan semua resep
@@ -11,7 +10,7 @@ abstract interface class ResepRepository {
   Future<Resep> tambah({
     required String judul,
     required String deskripsi,
-    required DetailResep detail,
+    required String detail,
     String? gambar,
   });
 

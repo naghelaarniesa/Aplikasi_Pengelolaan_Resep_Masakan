@@ -88,20 +88,6 @@ class MemoryResepDataSource implements ResepDataSource {
   }
 
   // membuat salinan data agar data internal tidak berubah
-  // ketika Map atau List dari luar dimodifikasi.
-  BarisResep _salinBaris(BarisResep baris) {
-    final hasil = Map<String, Object?>.of(baris);
-
-    final detail = baris['detail'];
-
-    if (detail is Map) {
-      hasil['detail'] = <String, Object?>{
-        'alat': List<String>.from(detail['alat'] as List),
-        'bahan': List<String>.from(detail['bahan'] as List),
-        'langkah': List<String>.from(detail['langkah'] as List),
-      };
-    }
-
-    return hasil;
-  }
+  // ketika Map dari luar dimodifikasi.
+  BarisResep _salinBaris(BarisResep baris) => Map<String, Object?>.of(baris);
 }

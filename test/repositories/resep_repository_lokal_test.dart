@@ -3,16 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/data/datasources/memory_resep_data_source.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/data/repositories/resep_exceptions.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/data/repositories/resep_repository_lokal.dart';
-import 'package:aplikasi_pengelolaan_resep_masakan/models/detail_resep.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/models/resep.dart';
 
 void main() {
   final waktuTetap = DateTime(2026, 12, 13, 10);
-  const detail = DetailResep(
-    alat: ['Wajan'],
-    bahan: ['Nasi', 'Telur'],
-    langkah: ['1. Tumis', '2. Aduk'],
-  );
+  const detail = 'ALAT\nWajan\n\nBAHAN\nNasi\nTelur\n\nLANGKAH\n1. Tumis\n2. Aduk';
 
   late MemoryResepDataSource sumber;
   late ResepRepositoryLokal repo;

@@ -1,4 +1,3 @@
-import '../../models/detail_resep.dart';
 import '../../models/resep.dart';
 import '../datasources/resep_data_source.dart';
 import 'resep_exceptions.dart';
@@ -26,7 +25,7 @@ class ResepRepositoryLokal implements ResepRepository {
   Future<Resep> tambah({
     required String judul,
     required String deskripsi,
-    required DetailResep detail,
+    required String detail,
     String? gambar,
   }) async {
     final resep = Resep(
