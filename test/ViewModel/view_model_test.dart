@@ -28,11 +28,12 @@ void main() {
   group('Muat()', () {
     test('memuat resep', () async {
       // Arrage
-
+      repositori.muatSemua();
       // Act
       await viewModel.muat();
       // Assert
-      expect(viewModel.state.daftar, isA<Resep>);
+
+      expect(viewModel.state.daftar, isNotEmpty);
       expect(viewModel.state.pesanGagal, isNull);
     });
   });

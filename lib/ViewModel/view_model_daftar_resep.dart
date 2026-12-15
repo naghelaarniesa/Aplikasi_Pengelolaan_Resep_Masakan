@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'kegagalan.dart';
-import '../data/repositories/resep_repository.dart';
+import '../data/repositories/resep_repository_lokal.dart';
 import '../data/repositories/favorite_repository.dart';
 import '../models/resep.dart';
 import '../models/detail_resep.dart';
@@ -10,7 +10,7 @@ import 'state_daftar_resep.dart';
 class ViewModelDaftarResep extends ChangeNotifier {
   ViewModelDaftarResep(this.repositori, this.favorite);
 
-  final ResepRepository repositori;
+  final ResepRepositoryLokal repositori;
   final FavoriteRepository favorite;
 
   StateDaftarResep _state = const StateDaftarResep();
