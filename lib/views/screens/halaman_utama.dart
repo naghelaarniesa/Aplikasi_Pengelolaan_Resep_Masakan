@@ -1,3 +1,4 @@
+import 'package:aplikasi_pengelolaan_resep_masakan/views/screens/halaman%20tambah.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/views/screens/halaman_favorit.dart';
 import 'package:flutter/material.dart';
 
@@ -31,7 +32,14 @@ class HomeScreen extends StatelessWidget {
               child: FloatingNavBar(
                 currentIndex: 0,
                 onTap: (index) {
-                  if (index == 2) {
+                  if (index == 1) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const HalamanTambah(),
+                      ),
+                    );
+                  } else if (index == 2) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(

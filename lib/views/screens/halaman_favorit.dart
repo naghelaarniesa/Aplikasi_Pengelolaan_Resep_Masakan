@@ -1,3 +1,5 @@
+import 'package:aplikasi_pengelolaan_resep_masakan/views/screens/halaman%20tambah.dart';
+import 'package:aplikasi_pengelolaan_resep_masakan/views/screens/halaman_utama.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/views/widgets/judul_favorit.dart';
 import 'package:flutter/material.dart';
 
@@ -26,6 +28,9 @@ class HalamanFavorit extends StatelessWidget {
                 onTap: (index) {
                   if (index == 0) {
                     Navigator.pop(context);
+                  } else if (index == 1) {
+                    Navigator.push(context,
+                    MaterialPageRoute(builder: (context) => const HalamanTambah()));
                   }
                 },
               ),
