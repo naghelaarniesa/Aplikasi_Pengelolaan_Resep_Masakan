@@ -22,7 +22,9 @@ class _HalamanTambahState extends State<HalamanTambah> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Column(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.only(bottom: 24),
+          child: Column(
           children: [
             Align(
               alignment: Alignment.centerLeft,
@@ -130,6 +132,17 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
+              const Padding(
+                padding: EdgeInsets.symmetric(horizontal: 20),
+                child: TextField(
+                  minLines: 3,
+                  maxLines: 5,
+                  decoration: InputDecoration(
+                    hintText: 'Tulis satu ALAT per baris',
+                    border: OutlineInputBorder(),
+                  ),
+                ),
+              ),
               const SizedBox(height: 16),
               const Padding(
                 padding: EdgeInsets.symmetric(horizontal: 20),
@@ -182,10 +195,13 @@ class _HalamanTambahState extends State<HalamanTambah> {
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-          ],
+              const SizedBox(height: 200),
+            ],
+          ),
         ),
       ),
     );
   }
 }
+
+        
