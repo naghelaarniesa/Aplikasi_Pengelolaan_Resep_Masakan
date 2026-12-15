@@ -6,9 +6,11 @@ class Resep {
   final String deskripsi;
   final DetailResep detail;
   final DateTime createdAt;
+  final String? gambar; // opsional, bisa null jika belum ada gambar
 
   const Resep({
     this.id,
+    this.gambar,
     required this.judul,
     required this.deskripsi,
     required this.detail,
@@ -40,6 +42,7 @@ class Resep {
       deskripsi: map['deskripsi'] as String,
       detail: DetailResep.fromMap(map['detail'] as Map<String, dynamic>),
       createdAt: DateTime.parse(map['createdAt'] as String),
+      gambar: map['gambar'] as String?,
     );
   }
 
@@ -50,6 +53,7 @@ class Resep {
       'deskripsi': deskripsi,
       'detail': detail.toMap(),
       'createdAt': createdAt.toIso8601String(),
+      'gambar': gambar,
     };
   }
 
@@ -61,10 +65,11 @@ class Resep {
             judul == other.judul &&
             deskripsi == other.deskripsi &&
             detail == other.detail &&
-            createdAt == other.createdAt;
+            createdAt == other.createdAt &&
+            gambar == other.gambar;
   }
 
   @override
-  int get hashCode => Object.hash(id, judul, deskripsi, detail, createdAt);
+  int get hashCode => Object.hash(id, judul, deskripsi, detail, createdAt, gambar);
 
 }
