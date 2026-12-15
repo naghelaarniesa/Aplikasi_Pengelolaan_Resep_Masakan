@@ -4,12 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../ViewModel/view_model_daftar_resep.dart';
+import '../../models/resep.dart';
 import '../widgets/tombol_tambah_resep.dart';
 
+// Dipakai untuk dua mode:
+// - tambah: resep == null
+// - ubah:   resep berisi resep yang akan diubah
 class HalamanTambah extends StatefulWidget {
-  const HalamanTambah({super.key, required this.viewModel});
+  const HalamanTambah({super.key, required this.viewModel, this.resep});
 
   final ViewModelDaftarResep viewModel;
+  final Resep? resep;
 
   @override
   State<HalamanTambah> createState() => _HalamanTambahState();
@@ -27,6 +32,21 @@ class _HalamanTambahState extends State<HalamanTambah> {
   bool _menyimpan = false;
   String? _errorJudul;
   String? _errorDetail;
+
+  bool get _modeUbah => widget.resep != null;
+
+  @override
+  void initState() {
+    super.initState();
+    final resep = widget.resep;
+    if (resep != null) {
+      _judulController.text = resep.judul;
+      _deskripsiController.text = resep.deskripsi;
+      _detailController.text = resep.detail;
+      final gambar = resep.gambar;
+      _pathGambar = (gambar == null || gambar.isEmpty) ? null : gambar;
+    }
+  }
 
   @override
   void dispose() {
@@ -62,14 +82,28 @@ class _HalamanTambahState extends State<HalamanTambah> {
   Future<void> _simpan() async {
     if (_menyimpan || !_validasi()) return;
 
+    final judul = _judulController.text.trim();
+    final deskripsi = _deskripsiController.text.trim();
+    final detail = _detailController.text.trim();
+    final resepAwal = widget.resep;
+
     setState(() => _menyimpan = true);
 
-    final berhasil = await widget.viewModel.tambah(
-      judul: _judulController.text.trim(),
-      deskripsi: _deskripsiController.text.trim(),
-      detail: _detailController.text.trim(),
-      gambar: _pathGambar ?? '', // ViewModel masih meminta String (bukan null)
-    );
+    final berhasil = resepAwal == null
+        ? await widget.viewModel.tambah(
+            judul: judul,
+            deskripsi: deskripsi,
+            detail: detail,
+            gambar: _pathGambar ?? '', // ViewModel masih meminta String
+          )
+        : await widget.viewModel.ubahresep(
+            resep: resepAwal.copyWith(
+              judul: judul,
+              deskripsi: deskripsi,
+              detail: detail,
+              gambar: _pathGambar,
+            ),
+          );
 
     if (!mounted) return;
     setState(() => _menyimpan = false);
@@ -123,7 +157,16 @@ class _HalamanTambahState extends State<HalamanTambah> {
                     child: const Text('Upload File'),
                   ),
                 )
-              : Image.file(File(_pathGambar!), fit: BoxFit.cover),
+              : Image.file(
+                  File(_pathGambar!),
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stack) => Center(
+                    child: ElevatedButton(
+                      onPressed: _pilihGambar,
+                      child: const Text('Upload File'),
+                    ),
+                  ),
+                ),
         ),
       ),
     );
@@ -190,8 +233,7 @@ class _HalamanTambahState extends State<HalamanTambah> {
                     }
                   },
                   decoration: InputDecoration(
-                    hintText:
-                        'Tulis alat, bahan, dan langkah memasak di sini',
+                    hintText: 'Tulis alat, bahan, dan langkah memasak di sini',
                     border: const OutlineInputBorder(),
                     errorText: _errorDetail,
                   ),
@@ -199,7 +241,7 @@ class _HalamanTambahState extends State<HalamanTambah> {
               ),
               const SizedBox(height: 24),
               TombolTambahResep(
-                teks: 'SIMPAN RESEP',
+                teks: _modeUbah ? 'SIMPAN PERUBAHAN' : 'SIMPAN RESEP',
                 sedangMemuat: _menyimpan,
                 onPressed: _simpan,
               ),
