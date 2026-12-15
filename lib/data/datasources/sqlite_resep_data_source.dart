@@ -102,6 +102,7 @@ class SqliteResepDataSource implements ResepDataSource {
       'bahan': jsonEncode(detail['bahan']),
       'langkah': jsonEncode(detail['langkah']),
       'createdAt': map['createdAt'],
+      'gambar': map['gambar'],
     };
   }
 
@@ -123,6 +124,7 @@ class SqliteResepDataSource implements ResepDataSource {
         ),
       },
       'createdAt': map['createdAt'],
+      'gambar': map['gambar'],
     };
   }
 }
