@@ -54,6 +54,7 @@ class FakeResepRepository implements ResepRepository {
       deskripsi: deskripsi,
       detail: detail,
       createdAt: _sekarang(),
+      gambar: gambar,
     );
 
     _daftarResep.add(resep);

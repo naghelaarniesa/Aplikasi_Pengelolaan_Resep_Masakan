@@ -123,6 +123,58 @@ void main() {
     });
   });
 
+  group('gambar', () {
+    test('tambah dengan gambar mengembalikan dan menyimpan path gambar',
+        () async {
+      final resep = await repo.tambah(
+        judul: 'Nasi Goreng',
+        deskripsi: 'enak',
+        detail: detail,
+        gambar: '/gambar/resep_1.jpg',
+      );
+
+      expect(resep.gambar, '/gambar/resep_1.jpg');
+
+      final hasil = await repo.muatSemua();
+      expect(hasil.first.gambar, '/gambar/resep_1.jpg');
+    });
+
+    test('tambah tanpa gambar menghasilkan gambar null', () async {
+      final resep = await tambahContoh();
+
+      expect(resep.gambar, isNull);
+      expect((await repo.muatSemua()).first.gambar, isNull);
+    });
+
+    test('ubah judul tidak menghilangkan gambar', () async {
+      final resep = await repo.tambah(
+        judul: 'Nasi Goreng',
+        deskripsi: 'enak',
+        detail: detail,
+        gambar: '/gambar/resep_1.jpg',
+      );
+
+      await repo.ubah(resep.copyWith(judul: 'Nasi Goreng Spesial'));
+
+      final hasil = await repo.muatSemua();
+      expect(hasil.first.judul, 'Nasi Goreng Spesial');
+      expect(hasil.first.gambar, '/gambar/resep_1.jpg');
+    });
+
+    test('ubah dapat mengganti gambar', () async {
+      final resep = await repo.tambah(
+        judul: 'Nasi Goreng',
+        deskripsi: 'enak',
+        detail: detail,
+        gambar: '/gambar/lama.jpg',
+      );
+
+      await repo.ubah(resep.copyWith(gambar: '/gambar/baru.jpg'));
+
+      expect((await repo.muatSemua()).first.gambar, '/gambar/baru.jpg');
+    });
+  });
+
   group('hapus', () {
     test('menghapus resep sesuai id', () async {
       final a = await tambahContoh('A');
