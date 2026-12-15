@@ -1,6 +1,8 @@
 import 'package:aplikasi_pengelolaan_resep_masakan/views/widgets/judul_favorit.dart';
 import 'package:flutter/material.dart';
 
+import '../widgets/navigasi.dart';
+
 class HalamanFavorit extends StatelessWidget {
   const HalamanFavorit({super.key});
 
@@ -11,27 +13,22 @@ class HalamanFavorit extends StatelessWidget {
     return Scaffold(
       backgroundColor: _warnaLatar,
       body: SafeArea(
-        child: Column(
+        child: Stack(
+          fit: StackFit.expand,
           children: [
-            SizedBox(height: 10),
-            Stack(
-              alignment: Alignment.center,
-              children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      size: 32,
-                      color: Color.fromARGB(255, 60, 40, 33),
-                    ),
-                  ),
-                ),
-                JudulFavorit(),
-              ],
+            const Column(children: [SizedBox(height: 10), JudulFavorit()]),
+            Positioned(
+              left: 0,
+              right: 0,
+              bottom: 20,
+              child: FloatingNavBar(
+                currentIndex: 2,
+                onTap: (index) {
+                  if (index == 0) {
+                    Navigator.pop(context);
+                  }
+                },
+              ),
             ),
           ],
         ),
