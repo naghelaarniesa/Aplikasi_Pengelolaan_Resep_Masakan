@@ -4,7 +4,7 @@ import '../../models/detail_resep.dart';
 abstract interface class ResepRepository {
   // mengembalikan semua resep
   // jika tidak ada resep, maka akan mengembalikan list kosong
-  // kegagalan pengambilan data akan dilemparkan sebagai Exception
+  // kegagalan pengambilan data akan dilemparkan sebagai error/exception dan ditangani oleh viewModel
   Future<List<Resep>> muatSemua();
 
   // menyimpan resep baru dengan id dan createdAt otomatis
@@ -12,6 +12,7 @@ abstract interface class ResepRepository {
     required String judul,
     required String deskripsi,
     required DetailResep detail,
+    String? gambar,
   });
 
   // mengganti resep yang memiliki id yang sama dengan resep yang diberikan

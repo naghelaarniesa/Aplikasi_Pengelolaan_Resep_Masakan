@@ -45,6 +45,7 @@ class FakeResepRepository implements ResepRepository {
     required String judul,
     required String deskripsi,
     required DetailResep detail,
+    String? gambar,
   }) async {
     _periksaGagal();
     final resep = Resep(
@@ -53,6 +54,7 @@ class FakeResepRepository implements ResepRepository {
       deskripsi: deskripsi,
       detail: detail,
       createdAt: _sekarang(),
+      gambar: gambar,
     );
 
     _daftarResep.add(resep);
