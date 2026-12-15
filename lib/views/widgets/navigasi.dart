@@ -15,7 +15,7 @@ class FloatingNavBar extends StatelessWidget {
     return Container(
       height: 64,
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 60),
+      padding: const EdgeInsets.symmetric(horizontal: 40),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(40),
@@ -30,12 +30,15 @@ class FloatingNavBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          IconButton(
-            onPressed: () => onTap(0),
-            icon: Icon(
-              currentIndex == 0 ? Icons.home : Icons.home_outlined,
-              color: Colors.orange,
-              size: 30,
+          Padding(
+            padding: const EdgeInsets.only(right: 0),
+            child: IconButton(
+              onPressed: () => onTap(0),
+              icon: Icon(
+                currentIndex == 0 ? Icons.home : Icons.home_outlined,
+                color: Colors.orange,
+                size: 40,
+              ),
             ),
           ),
           GestureDetector(
@@ -55,7 +58,7 @@ class FloatingNavBar extends StatelessWidget {
             icon: Icon(
               currentIndex == 2 ? Icons.bookmark : Icons.bookmark_border,
               color: Colors.orange,
-              size: 30,
+              size: 40,
             ),
           ),
         ],
