@@ -58,12 +58,14 @@ class ViewModelDaftarResep extends ChangeNotifier {
     required String judul,
     required String deskripsi,
     required DetailResep detail,
+    required String gambar,
   }) async {
     try {
       await repositori.tambah(
         judul: judul,
         deskripsi: deskripsi,
         detail: detail,
+        gambar: gambar,
       );
       await muat();
       return true;
@@ -72,6 +74,21 @@ class ViewModelDaftarResep extends ChangeNotifier {
       return false;
     } catch (e) {
       debugPrint('Kegagalan tak terduga saat menambah: $e');
+      _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal disimpan. Coba lagi.'));
+      return false;
+    }
+  }
+
+  Future<bool> ubahresep({required Resep resep}) async {
+    try {
+      await repositori.ubah(resep);
+      await muat();
+      return true;
+    } on Kegagalan catch (k) {
+      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+      return false;
+    } catch (e) {
+      debugPrint('Kegagalan tak terduga saat menyimpan: $e');
       _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal disimpan. Coba lagi.'));
       return false;
     }
