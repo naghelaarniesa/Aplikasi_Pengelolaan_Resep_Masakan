@@ -170,6 +170,21 @@ class ViewModelDaftarResep extends ChangeNotifier {
     }
   }
 
+  Future<bool> hapusfav(int id) async {
+    try {
+      await favorite.hapus(id);
+      await muatFavorite();
+      return true;
+    } on Kegagalan catch (k) {
+      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+      return false;
+    } catch (e) {
+      debugPrint('Kegagalan tak terduga saat menghapus: $e');
+      _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal dihapus. Coba lagi.'));
+      return false;
+    }
+  }
+
   void bersihkanPesanGagal() {
     if (_state.pesanGagal == null) return;
     _ubah(_state.salinDengan(hapusPesanGagal: true));
