@@ -1,12 +1,12 @@
-import 'state_daftar_favorite.dart' as state_favori;
-
-import 'package:aplikasi_pengelolaan_resep_masakan/models/favorite.dart';
 import 'package:flutter/foundation.dart';
 
 import 'kegagalan.dart';
+import '../data/repositories/resep_exceptions.dart';
 import '../data/repositories/resep_repository_lokal.dart';
 import '../data/repositories/favorite_repository_lokal.dart';
+import '../models/favorite.dart';
 import '../models/resep.dart';
+import 'state_daftar_favorite.dart' as state_favori;
 import 'state_daftar_resep.dart';
 
 class ViewModelDaftarResep extends ChangeNotifier {
@@ -128,8 +128,8 @@ class ViewModelDaftarResep extends ChangeNotifier {
       await repositori.ubah(resep);
       await muat();
       return true;
-    } on Kegagalan catch (k) {
-      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+    } on BarisTidakAda catch (k) {
+      _ubah(_state.salinDengan(pesanGagal: k.toString()));
       return false;
     } catch (e) {
       debugPrint('Kegagalan tak terduga saat menyimpan: $e');
@@ -144,12 +144,14 @@ class ViewModelDaftarResep extends ChangeNotifier {
       await favorite.tambah(id);
       await muatFavorite();
       return true;
-    } on Kegagalan catch (k) {
-      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+    } on BarisTidakAda catch (k) {
+      _ubahfav(_statefav.salinDengan(pesanGagal: k.toString()));
       return false;
     } catch (e) {
       debugPrint('Kegagalan tak terduga saat menambah: $e');
-      _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal disimpan. Coba lagi.'));
+      _ubahfav(
+        _statefav.salinDengan(pesanGagal: 'Tugas gagal disimpan. Coba lagi.'),
+      );
       return false;
     }
   }
@@ -160,8 +162,8 @@ class ViewModelDaftarResep extends ChangeNotifier {
       await repositori.hapus(id);
       await muat();
       return true;
-    } on Kegagalan catch (k) {
-      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+    } on BarisTidakAda catch (k) {
+      _ubah(_state.salinDengan(pesanGagal: k.toString()));
       return false;
     } catch (e) {
       debugPrint('Kegagalan tak terduga saat menghapus: $e');
@@ -175,12 +177,14 @@ class ViewModelDaftarResep extends ChangeNotifier {
       await favorite.hapus(id);
       await muatFavorite();
       return true;
-    } on Kegagalan catch (k) {
-      _ubah(_state.salinDengan(pesanGagal: k.pesan));
+    } on FavoriteTidakAda catch (k) {
+      _ubahfav(_statefav.salinDengan(pesanGagal: k.toString()));
       return false;
     } catch (e) {
       debugPrint('Kegagalan tak terduga saat menghapus: $e');
-      _ubah(_state.salinDengan(pesanGagal: 'Tugas gagal dihapus. Coba lagi.'));
+      _ubahfav(
+        _statefav.salinDengan(pesanGagal: 'Tugas gagal dihapus. Coba lagi.'),
+      );
       return false;
     }
   }
@@ -188,5 +192,10 @@ class ViewModelDaftarResep extends ChangeNotifier {
   void bersihkanPesanGagal() {
     if (_state.pesanGagal == null) return;
     _ubah(_state.salinDengan(hapusPesanGagal: true));
+  }
+
+  void bersihkanPesanFavoriteGagal() {
+    if (_statefav.pesanGagal == null) return;
+    _ubahfav(_statefav.salinDengan(hapusPesanGagal: true));
   }
 }
