@@ -1,3 +1,6 @@
+import 'state_daftar_favorite.dart' as state_favori;
+
+import 'package:aplikasi_pengelolaan_resep_masakan/models/favorite.dart';
 import 'package:flutter/foundation.dart';
 
 import 'kegagalan.dart';
@@ -13,8 +16,11 @@ class ViewModelDaftarResep extends ChangeNotifier {
   final FavoriteRepositoryLokal favorite;
 
   StateDaftarResep _state = const StateDaftarResep();
+  state_favori.StatedaftarFavorite _statefav =
+      const state_favori.StatedaftarFavorite();
 
   StateDaftarResep get state => _state;
+  state_favori.StatedaftarFavorite get statefav => _statefav;
 
   int jumlahPemberitahuan = 0;
 
@@ -33,6 +39,13 @@ class ViewModelDaftarResep extends ChangeNotifier {
     notifyListeners();
   }
 
+  void _ubahfav(state_favori.StatedaftarFavorite favbaru) {
+    if (_dibuang) return;
+    _statefav = favbaru;
+    jumlahPemberitahuan++;
+    notifyListeners();
+  }
+
   // Memuat data resep
   Future<void> muat() async {
     _ubah(const StateDaftarResep(status: StatusMuat.memuat));
@@ -46,6 +59,38 @@ class ViewModelDaftarResep extends ChangeNotifier {
       _ubah(
         const StateDaftarResep(
           status: StatusMuat.gagal,
+          pesanGagal: 'Terjadi kesalahan tak terduga. Coba muat ulang.',
+        ),
+      );
+    }
+  }
+
+  Future<void> muatFavorite() async {
+    _ubahfav(
+      const state_favori.StatedaftarFavorite(
+        status: state_favori.StatusMuat.memuat,
+      ),
+    );
+    try {
+      final List<Favorite> daftar = await favorite.muatSemua();
+      _ubahfav(
+        state_favori.StatedaftarFavorite(
+          status: state_favori.StatusMuat.siap,
+          favorite: daftar,
+        ),
+      );
+    } on Kegagalan catch (k) {
+      _ubahfav(
+        state_favori.StatedaftarFavorite(
+          status: state_favori.StatusMuat.gagal,
+          pesanGagal: k.pesan,
+        ),
+      );
+    } catch (e) {
+      debugPrint('Kegagalan tak terduga saat memuat: $e');
+      _ubahfav(
+        const state_favori.StatedaftarFavorite(
+          status: state_favori.StatusMuat.gagal,
           pesanGagal: 'Terjadi kesalahan tak terduga. Coba muat ulang.',
         ),
       );
@@ -97,7 +142,7 @@ class ViewModelDaftarResep extends ChangeNotifier {
   Future<bool> tambahFavorite({required int id}) async {
     try {
       await favorite.tambah(id);
-      await muat();
+      await muatFavorite();
       return true;
     } on Kegagalan catch (k) {
       _ubah(_state.salinDengan(pesanGagal: k.pesan));
