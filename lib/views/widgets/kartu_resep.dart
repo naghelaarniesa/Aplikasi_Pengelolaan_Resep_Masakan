@@ -10,11 +10,13 @@ class KartuResep extends StatelessWidget {
     required this.resep,
     required this.onTap,
     required this.onFavorit,
+    this.favorit = false,
   });
 
   final Resep resep;
   final VoidCallback onTap;
   final VoidCallback onFavorit;
+  final bool favorit; // true = ikon bookmark terisi
 
   Widget _placeholder() {
     return Container(
@@ -75,7 +77,10 @@ class KartuResep extends StatelessWidget {
             ),
             IconButton(
               onPressed: onFavorit,
-              icon: const Icon(Icons.bookmark_border),
+              icon: Icon(
+                favorit ? Icons.bookmark : Icons.bookmark_border,
+                color: favorit ? Colors.orange : null,
+              ),
             ),
           ],
         ),
