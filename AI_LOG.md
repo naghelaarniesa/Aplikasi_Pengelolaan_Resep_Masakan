@@ -12,7 +12,7 @@ hasil dipakai:
 
 ## Nama Anggota - Peran 2
 [1]
-tools ai:
+tools ai: claude
 prompt (ringkas): Pembuatan unit test viewmodel
 hasil dipakai: 
 data/repositories/favorite_repository_lokal.dart, 
