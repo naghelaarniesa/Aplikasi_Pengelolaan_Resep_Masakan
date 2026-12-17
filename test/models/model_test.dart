@@ -1,58 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:aplikasi_pengelolaan_resep_masakan/models/detail_resep.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/models/favorite.dart';
 import 'package:aplikasi_pengelolaan_resep_masakan/models/resep.dart';
 
 void main() {
-  const detail = DetailResep(
-    alat: ['Wajan'],
-    bahan: ['Nasi', 'Telur'],
-    langkah: ['1. Tumis', '2. Aduk'],
-  );
+  const detail = 'ALAT\nWajan\n\nBAHAN\nNasi\nTelur\n\nLANGKAH\n1. Tumis\n2. Aduk';
 
   final waktu = DateTime(2026, 12, 13, 10);
-
-  group('DetailResep', () {
-    test('toMap lalu fromMap menghasilkan objek yang sama', () {
-      expect(DetailResep.fromMap(detail.toMap()), detail);
-    });
-
-    test('fromMap melempar FormatException jika kunci bukan list', () {
-      expect(
-        () => DetailResep.fromMap({
-          'alat': 'Wajan',
-          'bahan': ['Nasi'],
-          'langkah': ['1. Tumis'],
-        }),
-        throwsFormatException,
-      );
-    });
-
-    test('fromMap melempar FormatException jika isi list bukan String', () {
-      expect(
-        () => DetailResep.fromMap({
-          'alat': ['Wajan'],
-          'bahan': [1, 2],
-          'langkah': ['1. Tumis'],
-        }),
-        throwsFormatException,
-      );
-    });
-
-    test('fromMap melempar FormatException jika kunci tidak ada', () {
-      expect(
-        () => DetailResep.fromMap({'alat': [], 'bahan': []}),
-        throwsFormatException,
-      );
-    });
-
-    test('dua DetailResep dengan isi berbeda tidak sama', () {
-      final lain = detail.copyWith(bahan: ['Mie']);
-
-      expect(lain, isNot(detail));
-    });
-  });
 
   group('Resep', () {
     test('toMap lalu fromMap mempertahankan semua field termasuk gambar', () {
@@ -104,6 +58,29 @@ void main() {
       );
 
       expect(a.copyWith(gambar: '/b.jpg'), isNot(a));
+    });
+
+    test('copyWith hapusGambar mengosongkan gambar', () {
+      final resep = Resep(
+        judul: 'A',
+        deskripsi: 'x',
+        detail: detail,
+        createdAt: waktu,
+        gambar: '/a.jpg',
+      );
+
+      expect(resep.copyWith(hapusGambar: true).gambar, isNull);
+    });
+
+    test('detail disimpan sebagai satu String di toMap', () {
+      final resep = Resep(
+        judul: 'A',
+        deskripsi: 'x',
+        detail: detail,
+        createdAt: waktu,
+      );
+
+      expect(resep.toMap()['detail'], detail);
     });
   });
 
