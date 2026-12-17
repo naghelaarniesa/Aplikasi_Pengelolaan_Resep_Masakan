@@ -7,9 +7,7 @@ import '../../ViewModel/view_model_daftar_resep.dart';
 import '../../models/resep.dart';
 import '../widgets/tombol_tambah_resep.dart';
 
-// Dipakai untuk dua mode:
-// - tambah: resep == null
-// - ubah:   resep berisi resep yang akan diubah
+
 class HalamanTambah extends StatefulWidget {
   const HalamanTambah({super.key, required this.viewModel, this.resep});
 

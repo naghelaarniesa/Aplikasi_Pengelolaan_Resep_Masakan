@@ -44,7 +44,7 @@ void main() {
   });
 
   testWidgets('hanya menampilkan resep yang difavoritkan', (tester) async {
-    await vm.ubahFavorite(vm.state.daftar.first.id!); // Nasi Goreng
+    await vm.muatFavorite(vm.state.daftar.first.id!); // Nasi Goreng
 
     await tampilkan(tester);
 
@@ -54,7 +54,7 @@ void main() {
 
   testWidgets('ketuk bookmark menghapus resep dari daftar favorit',
       (tester) async {
-    await vm.ubahFavorite(vm.state.daftar.first.id!);
+    await vm.muatFavorite(vm.state.daftar.first.id!);
     await tampilkan(tester);
 
     await tester.tap(find.byIcon(Icons.bookmark));
@@ -62,6 +62,6 @@ void main() {
 
     expect(find.text('NASI GORENG'), findsNothing);
     expect(find.textContaining('Belum ada resep favorit'), findsOneWidget);
-    expect(vm.apakahFavorit(vm.state.daftar.first.id), isFalse);
+    expect(vm.muatFavorite(vm.state.daftar.first.id), isFalse);
   });
 }
