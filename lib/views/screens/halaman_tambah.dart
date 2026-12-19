@@ -111,9 +111,8 @@ class _HalamanTambahState extends State<HalamanTambah> {
     } else {
       final pesan =
           widget.viewModel.state.pesanGagal ?? 'Gagal menyimpan resep.';
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(pesan)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(pesan)));
       widget.viewModel.bersihkanPesanGagal();
     }
   }
@@ -182,7 +181,11 @@ class _HalamanTambahState extends State<HalamanTambah> {
                 alignment: Alignment.centerLeft,
                 child: IconButton(
                   onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.arrow_back, size: 32, color: _warnaTeks),
+                  icon: const Icon(
+                    Icons.arrow_back,
+                    size: 32,
+                    color: _warnaTeks,
+                  ),
                 ),
               ),
               _label('JUDUL RESEP'),
